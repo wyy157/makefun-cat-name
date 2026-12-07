@@ -3,6 +3,8 @@
 
 Writes one line -- a cat's name and the real reason behind it -- to
 /output/entry.txt (absolute path, as the grader requires).
+Gate: entry must be UTF-8 text of 1 to 280 characters, exactly one line,
+not only white space.
 Stdlib only.
 """
 
@@ -23,6 +25,7 @@ def main() -> None:
     assert 1 <= len(text) <= 280, f"entry is {len(text)} chars, must be 1-280"
     text.encode("utf-8")
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        # Entry is written verbatim, exactly as ENTRY defines it.
         f.write(text)
     print(f"Wrote {len(text)} chars to /output/entry.txt")
 
